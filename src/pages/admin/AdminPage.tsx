@@ -82,7 +82,25 @@ export function AdminPage() {
   const [draftStatus, setDraftStatus] = useState<ApplicationStatus>('New');
   const [draftNotes, setDraftNotes] = useState('');
   const [savingRecord, setSavingRecord] = useState(false);
+  const [modalError, setModalError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState<{ coll: string; id: string } | null>(null);
+
+  const closeDetailModal = useCallback(() => {
+    setSelectedApp(null);
+    setSelectedAppt(null);
+    setSelectedMsg(null);
+    setConfirmDelete(null);
+    setModalError('');
+  }, []);
+
+  useEffect(() => {
+    if (!selectedApp && !selectedAppt && !selectedMsg) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeDetailModal();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [selectedApp, selectedAppt, selectedMsg, closeDetailModal]);
 
   const loadAllData = useCallback(async () => {
     if (!isAdmin) return;
@@ -235,7 +253,7 @@ export function AdminPage() {
 
   const handleSaveStatusUpdate = async () => {
     setSavingRecord(true);
-    setDataError('');
+    setModalError('');
     try {
       const notes = draftNotes.trim().slice(0, LIMITS.notesMax);
       if (selectedApp) {
@@ -249,7 +267,7 @@ export function AdminPage() {
             item.id === selectedApp.id ? { ...item, status: draftStatus, adminNotes: notes } : item,
           ),
         );
-        setSelectedApp(null);
+        closeDetailModal();
       } else if (selectedAppt) {
         await updateDoc(doc(db, 'appointments', selectedAppt.id), {
           status: draftStatus,
@@ -261,7 +279,7 @@ export function AdminPage() {
             item.id === selectedAppt.id ? { ...item, status: draftStatus, adminNotes: notes } : item,
           ),
         );
-        setSelectedAppt(null);
+        closeDetailModal();
       } else if (selectedMsg) {
         await updateDoc(doc(db, 'messages', selectedMsg.id), {
           status: draftStatus,
@@ -273,10 +291,10 @@ export function AdminPage() {
             item.id === selectedMsg.id ? { ...item, status: draftStatus, adminNotes: notes } : item,
           ),
         );
-        setSelectedMsg(null);
+        closeDetailModal();
       }
     } catch (err) {
-      setDataError(getFriendlyErrorMessage(err));
+      setModalError(getFriendlyErrorMessage(err));
     } finally {
       setSavingRecord(false);
     }
@@ -285,21 +303,19 @@ export function AdminPage() {
   const handleDeleteRecord = async () => {
     if (!confirmDelete) return;
     setSavingRecord(true);
+    setModalError('');
     try {
       await deleteDoc(doc(db, confirmDelete.coll, confirmDelete.id));
       if (confirmDelete.coll === 'applications') {
         setApplications((prev) => prev.filter((x) => x.id !== confirmDelete.id));
-        setSelectedApp(null);
       } else if (confirmDelete.coll === 'appointments') {
         setAppointments((prev) => prev.filter((x) => x.id !== confirmDelete.id));
-        setSelectedAppt(null);
       } else if (confirmDelete.coll === 'messages') {
         setMessages((prev) => prev.filter((x) => x.id !== confirmDelete.id));
-        setSelectedMsg(null);
       }
-      setConfirmDelete(null);
+      closeDetailModal();
     } catch (err) {
-      setDataError(getFriendlyErrorMessage(err));
+      setModalError(getFriendlyErrorMessage(err));
     } finally {
       setSavingRecord(false);
     }
@@ -364,6 +380,24 @@ export function AdminPage() {
         a.mode,
         a.status,
         formatTimestamp(a.createdAt),
+      ]),
+    );
+  };
+
+  const exportMessagesCsv = () => {
+    exportRowsToCsv(
+      `academic-aid-ghana-messages-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['Reference', 'Name', 'Phone', 'Email', 'Service', 'Message', 'Status', 'Received', 'Notes'],
+      filteredMsgs.map((m) => [
+        m.referenceNumber,
+        m.fullName,
+        m.phone,
+        m.email,
+        m.serviceOfInterest,
+        m.message,
+        m.status,
+        formatTimestamp(m.createdAt),
+        m.adminNotes,
       ]),
     );
   };
@@ -481,6 +515,7 @@ export function AdminPage() {
     setDraftStatus(app.status);
     setDraftNotes(app.adminNotes || '');
     setConfirmDelete(null);
+    setModalError('');
   };
 
   const openApptModal = (appt: ServiceAppointment) => {
@@ -490,6 +525,7 @@ export function AdminPage() {
     setDraftStatus(appt.status);
     setDraftNotes(appt.adminNotes || '');
     setConfirmDelete(null);
+    setModalError('');
   };
 
   const openMsgModal = (msg: ContactMessage) => {
@@ -499,6 +535,7 @@ export function AdminPage() {
     setDraftStatus(msg.status);
     setDraftNotes(msg.adminNotes || '');
     setConfirmDelete(null);
+    setModalError('');
   };
 
   return (
@@ -526,6 +563,8 @@ export function AdminPage() {
                   setActiveTab(key);
                   setSearchQuery('');
                   setStatusFilter('ALL');
+                  setTypeFilter('ALL');
+                  setApptTypeFilter('ALL');
                 }}
                 className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-smooth cursor-pointer ${
                   activeTab === key
@@ -923,9 +962,20 @@ export function AdminPage() {
             {/* MESSAGES TAB */}
             {activeTab === 'messages' && (
               <div className="space-y-5">
-                <h1 className="font-display text-2xl font-bold text-[#0B3B2E]">
-                  Contact Messages ({filteredMsgs.length})
-                </h1>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <h1 className="font-display text-2xl font-bold text-[#0B3B2E]">
+                    Contact Messages ({filteredMsgs.length})
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={exportMessagesCsv}
+                    disabled={filteredMsgs.length === 0}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0B3B2E] rounded-lg hover:bg-[#146B54] disabled:opacity-50 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Export CSV
+                  </button>
+                </div>
 
                 <div className="bg-white border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="relative">
@@ -1009,8 +1059,12 @@ export function AdminPage() {
           className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
+          onClick={closeDetailModal}
         >
-          <div className="bg-white border border-slate-200 rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+          <div
+            className="bg-white border border-slate-200 rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4 sticky top-0 bg-white">
               <div>
                 <p className="font-mono-tabular text-xs font-medium text-[#146B54]">
@@ -1022,11 +1076,7 @@ export function AdminPage() {
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedApp(null);
-                  setSelectedAppt(null);
-                  setSelectedMsg(null);
-                }}
+                onClick={closeDetailModal}
                 className="p-2 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"
                 aria-label="Close detail dialog"
               >
@@ -1219,6 +1269,15 @@ export function AdminPage() {
                     className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
                   />
                 </div>
+
+                {modalError && (
+                  <div
+                    role="alert"
+                    className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800"
+                  >
+                    {modalError}
+                  </div>
+                )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   {confirmDelete ? (

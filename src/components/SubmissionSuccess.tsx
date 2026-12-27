@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, BUSINESS } from '../lib/constants';
 
@@ -18,10 +19,16 @@ export function SubmissionSuccess({
   onReset,
   resetLabel = 'Submit Another Request',
 }: SubmissionSuccessProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, []);
+
   const waMessage = `Hello Academic Aid Ghana, I just submitted ${whatsappContext}. My reference number is ${referenceNumber}. Please let me know the next steps.`;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+    <div ref={cardRef} className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
       <div className="flex items-start gap-4">
         <div className="w-11 h-11 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
           <CheckCircle2 className="w-6 h-6" aria-hidden="true" />

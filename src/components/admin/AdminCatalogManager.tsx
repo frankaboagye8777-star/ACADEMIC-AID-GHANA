@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { deleteDoc, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { Loader2, Plus, Save, Trash2 } from 'lucide-react';
 import { db, getFriendlyErrorMessage, handleFirestoreError, OperationType } from '../../lib/firebase';
@@ -8,7 +8,7 @@ import { useCatalog } from '../../context/CatalogContext';
 import type { TuitionSubject } from '../../types';
 
 export function SubjectsManager() {
-  const { subjects, refreshCatalog } = useCatalog();
+  const { subjects, subjectsFromDb, refreshCatalog } = useCatalog();
   const [name, setName] = useState('');
   const [category, setCategory] = useState<'Core' | 'Elective & Other'>('Elective & Other');
   const [levels, setLevels] = useState('WASSCE / Approved Syllabus');
@@ -74,6 +74,14 @@ export function SubjectsManager() {
   };
 
   const handleDelete = async (id: string) => {
+    if (!subjectsFromDb) {
+      setConfirmDeleteId(null);
+      setFeedback({
+        type: 'err',
+        msg: 'Click "Sync Starter Subjects" first to save the list into your database before removing individual starter subjects.',
+      });
+      return;
+    }
     setFeedback(null);
     try {
       await deleteDoc(doc(db, 'subjects', id));
@@ -94,7 +102,7 @@ export function SubjectsManager() {
     setFeedback(null);
     try {
       await Promise.all(
-        ALL_DEFAULT_SUBJECTS.slice(0, 10).map((s) =>
+        ALL_DEFAULT_SUBJECTS.map((s) =>
           setDoc(doc(db, 'subjects', s.id), {
             name: s.name,
             category: s.category,
@@ -105,7 +113,7 @@ export function SubjectsManager() {
         ),
       );
       await refreshCatalog();
-      setFeedback({ type: 'ok', msg: 'Loaded initial subjects into Firestore. Add any additional subjects above.' });
+      setFeedback({ type: 'ok', msg: 'All starter subjects saved to Firestore. You can now edit, hide, or remove any subject.' });
     } catch (err) {
       setFeedback({ type: 'err', msg: getFriendlyErrorMessage(err) });
     } finally {
@@ -131,6 +139,12 @@ export function SubjectsManager() {
           Sync Starter Subjects
         </button>
       </div>
+
+      {!subjectsFromDb && (
+        <div className="px-4 py-3 rounded-lg text-xs border bg-[#FEF3C7]/60 border-[#F59E0B]/40 text-[#0B3B2E]">
+          Showing default starter subjects. Click <strong>Sync Starter Subjects</strong> above (or add a new subject) to store and manage the full list directly in Firestore.
+        </div>
+      )}
 
       {feedback && (
         <div
@@ -278,6 +292,14 @@ export function ServicesManager() {
     });
     return map;
   });
+
+  useEffect(() => {
+    const map: Record<string, { title: string; shortDescription: string }> = {};
+    services.forEach((s) => {
+      map[s.id] = { title: s.title, shortDescription: s.shortDescription };
+    });
+    setDrafts(map);
+  }, [services]);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
 

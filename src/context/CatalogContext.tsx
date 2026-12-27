@@ -11,6 +11,7 @@ import type { TuitionSubject } from '../types';
 interface CatalogContextValue {
   services: ServiceDefinition[];
   subjects: TuitionSubject[];
+  subjectsFromDb: boolean;
   loading: boolean;
   refreshCatalog: () => Promise<void>;
 }
@@ -25,6 +26,7 @@ const CatalogContext = createContext<CatalogContextValue | null>(null);
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const [services, setServices] = useState<ServiceDefinition[]>(DEFAULT_SERVICES);
   const [subjects, setSubjects] = useState<TuitionSubject[]>(fallbackSubjects);
+  const [subjectsFromDb, setSubjectsFromDb] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const refreshCatalog = useCallback(async () => {
@@ -74,8 +76,10 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
           };
         });
         setSubjects(loaded.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name)));
+        setSubjectsFromDb(true);
       } else {
         setSubjects(fallbackSubjects);
+        setSubjectsFromDb(false);
       }
     } catch {
       // Keep default catalog if Firestore rules or offline block read gracefully
@@ -89,7 +93,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   }, [refreshCatalog]);
 
   return (
-    <CatalogContext.Provider value={{ services, subjects, loading, refreshCatalog }}>
+    <CatalogContext.Provider value={{ services, subjects, subjectsFromDb, loading, refreshCatalog }}>
       {children}
     </CatalogContext.Provider>
   );

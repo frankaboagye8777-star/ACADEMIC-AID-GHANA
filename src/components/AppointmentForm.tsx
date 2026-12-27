@@ -325,6 +325,19 @@ export function AppointmentForm({
         )}
       </div>
 
+      {Object.keys(errors).length > 0 && !submitError && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 p-4 rounded-lg bg-amber-50 border border-amber-200 text-sm text-amber-900"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
+          <span>
+            Please complete the {Object.keys(errors).length} required{' '}
+            {Object.keys(errors).length === 1 ? 'field' : 'fields'} highlighted above.
+          </span>
+        </div>
+      )}
+
       {submitError && (
         <div
           role="alert"

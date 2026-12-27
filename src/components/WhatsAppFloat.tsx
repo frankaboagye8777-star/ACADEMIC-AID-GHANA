@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { buildWhatsAppUrl, BUSINESS, WHATSAPP_MESSAGES } from '../lib/constants';
 
@@ -12,9 +12,28 @@ const QUICK_TOPICS = [
 
 export function WhatsAppFloat() {
   const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [open]);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+    <div ref={containerRef} className="fixed bottom-5 right-5 z-40 flex flex-col items-end">
       {open && (
         <div
           className="mb-3 w-72 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
