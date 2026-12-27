@@ -21,12 +21,12 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               aria-expanded={isOpen}
               className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
-              <span className="text-base font-semibold text-[#102B50] group-hover:text-[#174A7E] transition-smooth">
+              <span className="text-base font-semibold text-[#0B3B2E] group-hover:text-[#146B54] transition-smooth">
                 {item.q}
               </span>
               <ChevronDown
                 className={`w-5 h-5 text-slate-500 shrink-0 transition-smooth ${
-                  isOpen ? 'rotate-180 text-[#D4A843]' : ''
+                  isOpen ? 'rotate-180 text-[#F59E0B]' : ''
                 }`}
                 aria-hidden="true"
               />

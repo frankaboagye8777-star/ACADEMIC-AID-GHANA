@@ -44,10 +44,10 @@ export function WasscePage() {
       />
 
       {/* Hero */}
-      <section className="bg-[#102B50] text-white py-14 lg:py-20">
+      <section className="bg-[#0B3B2E] text-white py-14 lg:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-xs sm:text-sm font-medium text-[#D4A843] mb-3">
+            <p className="text-xs sm:text-sm font-medium text-[#F59E0B] mb-3">
               Private WASSCE Registration Guidance
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold leading-tight">
@@ -60,7 +60,7 @@ export function WasscePage() {
               <button
                 type="button"
                 onClick={openWassceForm}
-                className="px-6 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth cursor-pointer"
+                className="px-6 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth cursor-pointer"
               >
                 Register for WASSCE
               </button>
@@ -70,7 +70,7 @@ export function WasscePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white border border-white/30 rounded-lg hover:bg-white/10 transition-smooth"
               >
-                <MessageCircle className="w-4 h-4 text-[#D4A843]" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
                 WhatsApp Enquiry
               </a>
             </div>
@@ -91,9 +91,9 @@ export function WasscePage() {
       </section>
 
       {/* Official WAEC Independence Disclaimer */}
-      <section className="bg-[#F8F0DB] border-b border-[#D4A843]/40 py-5">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex items-start gap-3 text-sm text-[#102B50]">
-          <AlertTriangle className="w-5 h-5 text-[#BC9130] shrink-0 mt-0.5" aria-hidden="true" />
+      <section className="bg-[#FEF3C7] border-b border-[#F59E0B]/40 py-5">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex items-start gap-3 text-sm text-[#0B3B2E]">
+          <AlertTriangle className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-relaxed">
             <strong>Important Notice:</strong> Academic Aid Ghana provides registration assistance and guidance, not independent WAEC registration authority. Registration requirements, examination dates, approved fees, and eligibility must always be verified against current official WAEC information before publication or payment.
           </p>
@@ -105,7 +105,7 @@ export function WasscePage() {
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-3xl font-bold text-[#102B50]">
+              <h2 className="font-display text-3xl font-bold text-[#0B3B2E]">
                 Introduction to Private WASSCE Candidature
               </h2>
             </div>
@@ -170,14 +170,14 @@ export function WasscePage() {
                 ],
               },
             ].map((block) => (
-              <div key={block.title} className="bg-[#F4F6F9] border border-slate-200 rounded-xl p-6">
-                <h3 className="font-display text-lg font-bold text-[#102B50] mb-4">
+              <div key={block.title} className="bg-[#F4F7F6] border border-slate-200 rounded-xl p-6">
+                <h3 className="font-display text-lg font-bold text-[#0B3B2E] mb-4">
                   {block.title}
                 </h3>
                 <ul className="space-y-2.5 text-sm text-slate-700">
                   {block.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-[#D4A843] mt-0.5 shrink-0" aria-hidden="true" />
+                      <Check className="w-4 h-4 text-[#F59E0B] mt-0.5 shrink-0" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -186,7 +186,7 @@ export function WasscePage() {
             ))}
           </div>
 
-          <div className="bg-[#174A7E] text-white rounded-xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-[#146B54] text-white rounded-xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-xl">
               <h3 className="font-display text-2xl font-bold">
                 Need Targeted Tuition Alongside Registration Guidance?
@@ -197,7 +197,7 @@ export function WasscePage() {
             </div>
             <Link
               to="/tuition-services"
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth whitespace-nowrap shrink-0"
             >
               View Tuition Services
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -207,11 +207,11 @@ export function WasscePage() {
       </section>
 
       {/* WASSCE Application Form Section */}
-      <section id="wassce-application" className="py-16 bg-[#F4F6F9] border-t border-slate-200">
+      <section id="wassce-application" className="py-16 bg-[#F4F7F6] border-t border-slate-200">
         <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8">
           {!showForm ? (
             <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102B50]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3B2E]">
                 Ready to Apply for WASSCE Guidance?
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
@@ -221,13 +221,13 @@ export function WasscePage() {
                 <button
                   type="button"
                   onClick={() => setShowForm(true)}
-                  className="px-7 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth cursor-pointer"
+                  className="px-7 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth cursor-pointer"
                 >
                   Register for WASSCE
                 </button>
                 <Link
                   to="/apply?type=wassce"
-                  className="px-6 py-3 text-sm font-semibold text-[#102B50] border border-slate-300 rounded-lg hover:bg-slate-50 transition-smooth"
+                  className="px-6 py-3 text-sm font-semibold text-[#0B3B2E] border border-slate-300 rounded-lg hover:bg-slate-50 transition-smooth"
                 >
                   Open Full Application Page
                 </Link>
@@ -247,7 +247,7 @@ export function WasscePage() {
       {/* FAQs */}
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-bold text-[#102B50] text-center mb-10">
+          <h2 className="font-display text-3xl font-bold text-[#0B3B2E] text-center mb-10">
             WASSCE Guidance FAQs
           </h2>
           <FaqAccordion items={WASSCE_FAQS} />

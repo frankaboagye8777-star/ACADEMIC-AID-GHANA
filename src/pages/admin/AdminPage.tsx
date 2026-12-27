@@ -170,11 +170,11 @@ export function AdminPage() {
 
   const categoryChartData = useMemo(
     () => [
-      { name: 'WASSCE', count: stats.wassceCount, fill: '#102B50' },
-      { name: 'BECE', count: stats.beceCount, fill: '#174A7E' },
-      { name: 'Tuition', count: stats.tuitionCount, fill: '#D4A843' },
-      { name: 'Biometric', count: stats.biometricCount, fill: '#3B82F6' },
-      { name: 'Guidance', count: stats.guidanceCount, fill: '#0F766E' },
+      { name: 'WASSCE', count: stats.wassceCount, fill: '#0B3B2E' },
+      { name: 'BECE', count: stats.beceCount, fill: '#146B54' },
+      { name: 'Tuition', count: stats.tuitionCount, fill: '#F59E0B' },
+      { name: 'Biometric', count: stats.biometricCount, fill: '#0EA5E9' },
+      { name: 'Guidance', count: stats.guidanceCount, fill: '#64748B' },
     ],
     [stats],
   );
@@ -371,9 +371,9 @@ export function AdminPage() {
   // --- Auth Gates ---
   if (!authReady || checkingAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F6F9]">
-        <div className="flex items-center gap-3 text-sm font-medium text-[#102B50]">
-          <Loader2 className="w-5 h-5 animate-spin text-[#174A7E]" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F4F7F6]">
+        <div className="flex items-center gap-3 text-sm font-medium text-[#0B3B2E]">
+          <Loader2 className="w-5 h-5 animate-spin text-[#146B54]" />
           Verifying session...
         </div>
       </div>
@@ -387,13 +387,13 @@ export function AdminPage() {
           title="Administrator Portal – Academic Aid Ghana"
           description="Authorized administrator sign-in for Academic Aid Ghana."
         />
-        <div className="min-h-screen bg-[#102B50] flex items-center justify-center px-4 py-12">
+        <div className="min-h-screen bg-[#0B3B2E] flex items-center justify-center px-4 py-12">
           <div className="max-w-md w-full bg-white rounded-xl border border-slate-200 p-8 space-y-6">
             <div className="text-center space-y-3">
               <div className="flex justify-center">
                 <BrandLogo />
               </div>
-              <h1 className="font-display text-2xl font-bold text-[#102B50] pt-2">
+              <h1 className="font-display text-2xl font-bold text-[#0B3B2E] pt-2">
                 Administrator Portal
               </h1>
               <p className="text-sm text-slate-600 leading-relaxed">
@@ -411,7 +411,7 @@ export function AdminPage() {
               type="button"
               onClick={handleSignIn}
               disabled={signingIn}
-              className="w-full flex items-center justify-center gap-2 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] disabled:opacity-60 transition-smooth cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] disabled:opacity-60 transition-smooth cursor-pointer"
             >
               {signingIn && <Loader2 className="w-4 h-4 animate-spin" />}
               {signingIn ? 'Signing In...' : 'Sign In With Google'}
@@ -420,7 +420,7 @@ export function AdminPage() {
             <div className="pt-4 border-t border-slate-100 text-center">
               <Link
                 to="/"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#102B50]"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0B3B2E]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Return to Public Website
@@ -434,12 +434,12 @@ export function AdminPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#F4F6F9] flex items-center justify-center px-4 py-12">
+      <div className="min-h-screen bg-[#F4F7F6] flex items-center justify-center px-4 py-12">
         <div className="max-w-md w-full bg-white rounded-xl border border-slate-200 p-8 text-center space-y-5">
           <div className="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-700 flex items-center justify-center">
             <ShieldAlert className="w-6 h-6" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-[#102B50]">
+          <h1 className="font-display text-2xl font-bold text-[#0B3B2E]">
             Administrator Access Required
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
@@ -449,13 +449,13 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => void signOut()}
-              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#102B50] rounded-lg hover:bg-[#174A7E] cursor-pointer"
+              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#0B3B2E] rounded-lg hover:bg-[#146B54] cursor-pointer"
             >
               Sign Out
             </button>
             <Link
               to="/"
-              className="px-5 py-2.5 text-sm font-medium text-[#102B50] border border-slate-300 rounded-lg hover:bg-slate-50"
+              className="px-5 py-2.5 text-sm font-medium text-[#0B3B2E] border border-slate-300 rounded-lg hover:bg-slate-50"
             >
               Public Website
             </Link>
@@ -508,9 +508,9 @@ export function AdminPage() {
         description="Secure candidate management dashboard for Academic Aid Ghana."
       />
 
-      <div className="min-h-screen bg-[#F4F6F9] flex flex-col lg:flex-row">
+      <div className="min-h-screen bg-[#F4F7F6] flex flex-col lg:flex-row">
         {/* Sidebar */}
-        <aside className="lg:w-64 bg-[#102B50] text-white shrink-0 flex flex-col">
+        <aside className="lg:w-64 bg-[#0B3B2E] text-white shrink-0 flex flex-col">
           <div className="h-16 px-5 border-b border-white/15 flex items-center justify-between">
             <Link to="/">
               <BrandLogo variant="dark" compact />
@@ -529,7 +529,7 @@ export function AdminPage() {
                 }}
                 className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-smooth cursor-pointer ${
                   activeTab === key
-                    ? 'bg-[#D4A843] text-[#102B50] font-semibold'
+                    ? 'bg-[#F59E0B] text-[#0B3B2E] font-semibold'
                     : 'text-slate-200 hover:bg-white/10'
                 }`}
               >
@@ -550,7 +550,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={() => void signOut()}
-                className="inline-flex items-center gap-1 text-[#D4A843] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-[#F59E0B] hover:underline cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sign Out
@@ -566,7 +566,7 @@ export function AdminPage() {
             <div className="flex items-center gap-2 text-sm text-slate-500 min-w-0">
               <span className="hidden sm:inline">Admin Portal</span>
               <span className="hidden sm:inline">/</span>
-              <span className="font-semibold text-[#102B50] capitalize truncate">
+              <span className="font-semibold text-[#0B3B2E] capitalize truncate">
                 {activeTab}
               </span>
             </div>
@@ -575,7 +575,7 @@ export function AdminPage() {
                 type="button"
                 onClick={() => void loadAllData()}
                 disabled={loadingData}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#102B50] border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#0B3B2E] border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loadingData ? 'animate-spin' : ''}`} />
                 Refresh
@@ -583,7 +583,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={() => void signOut()}
-                className="lg:hidden inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-[#102B50] border border-slate-300 rounded-lg cursor-pointer"
+                className="lg:hidden inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-[#0B3B2E] border border-slate-300 rounded-lg cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Out
@@ -602,7 +602,7 @@ export function AdminPage() {
             {activeTab === 'overview' && (
               <div className="space-y-6">
                 <div>
-                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B50]">
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3B2E]">
                     Dashboard Overview
                   </h1>
                   <p className="text-sm text-slate-600 mt-1">
@@ -621,7 +621,7 @@ export function AdminPage() {
                   ].map((kpi) => (
                     <div key={kpi.label} className="bg-white border border-slate-200 rounded-xl p-5">
                       <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
-                      <p className="mt-2 font-mono-tabular text-3xl font-medium text-[#102B50]">
+                      <p className="mt-2 font-mono-tabular text-3xl font-medium text-[#0B3B2E]">
                         {kpi.value}
                       </p>
                     </div>
@@ -630,7 +630,7 @@ export function AdminPage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <div className="bg-white border border-slate-200 rounded-xl p-6">
-                    <h2 className="text-base font-semibold text-[#102B50] mb-4">
+                    <h2 className="text-base font-semibold text-[#0B3B2E] mb-4">
                       Requests by Service Category
                     </h2>
                     <div className="h-64 w-full">
@@ -651,7 +651,7 @@ export function AdminPage() {
                   </div>
 
                   <div className="bg-white border border-slate-200 rounded-xl p-6">
-                    <h2 className="text-base font-semibold text-[#102B50] mb-4">
+                    <h2 className="text-base font-semibold text-[#0B3B2E] mb-4">
                       All Records by Workflow Status
                     </h2>
                     <div className="h-64 w-full">
@@ -661,7 +661,7 @@ export function AdminPage() {
                           <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#475569' }} />
                           <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#475569' }} />
                           <Tooltip />
-                          <Bar dataKey="count" fill="#174A7E" radius={[6, 6, 0, 0]} />
+                          <Bar dataKey="count" fill="#146B54" radius={[6, 6, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -671,11 +671,11 @@ export function AdminPage() {
                 {/* Recent Applications Preview */}
                 <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
                   <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-                    <h2 className="text-base font-semibold text-[#102B50]">Recent Applications</h2>
+                    <h2 className="text-base font-semibold text-[#0B3B2E]">Recent Applications</h2>
                     <button
                       type="button"
                       onClick={() => setActiveTab('applications')}
-                      className="text-xs font-semibold text-[#174A7E] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#146B54] hover:underline cursor-pointer"
                     >
                       View All
                     </button>
@@ -688,7 +688,7 @@ export function AdminPage() {
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse min-w-[640px]">
                         <thead>
-                          <tr className="border-b border-slate-100 bg-[#F4F6F9] text-xs font-semibold text-slate-600">
+                          <tr className="border-b border-slate-100 bg-[#F4F7F6] text-xs font-semibold text-slate-600">
                             <th className="py-2.5 px-4">Reference</th>
                             <th className="py-2.5 px-4">Candidate</th>
                             <th className="py-2.5 px-4">Category</th>
@@ -703,10 +703,10 @@ export function AdminPage() {
                               onClick={() => openAppModal(app)}
                               className="hover:bg-slate-50 cursor-pointer"
                             >
-                              <td className="py-3 px-4 font-mono-tabular text-xs text-[#174A7E]">
+                              <td className="py-3 px-4 font-mono-tabular text-xs text-[#146B54]">
                                 {app.referenceNumber}
                               </td>
-                              <td className="py-3 px-4 font-medium text-[#102B50]">
+                              <td className="py-3 px-4 font-medium text-[#0B3B2E]">
                                 {app.fullName}
                               </td>
                               <td className="py-3 px-4 text-slate-600">{app.examCategory}</td>
@@ -730,14 +730,14 @@ export function AdminPage() {
             {activeTab === 'applications' && (
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <h1 className="font-display text-2xl font-bold text-[#102B50]">
+                  <h1 className="font-display text-2xl font-bold text-[#0B3B2E]">
                     Candidate Applications ({filteredApps.length})
                   </h1>
                   <button
                     type="button"
                     onClick={exportApplicationsCsv}
                     disabled={filteredApps.length === 0}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#102B50] rounded-lg hover:bg-[#174A7E] disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0B3B2E] rounded-lg hover:bg-[#146B54] disabled:opacity-50 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Export CSV
@@ -789,7 +789,7 @@ export function AdminPage() {
                   ) : (
                     <table className="w-full text-left border-collapse min-w-[780px]">
                       <thead>
-                        <tr className="border-b border-slate-200 bg-[#F4F6F9] text-xs font-semibold text-slate-600">
+                        <tr className="border-b border-slate-200 bg-[#F4F7F6] text-xs font-semibold text-slate-600">
                           <th className="py-3 px-4">Reference</th>
                           <th className="py-3 px-4">Candidate</th>
                           <th className="py-3 px-4">Phone</th>
@@ -806,10 +806,10 @@ export function AdminPage() {
                             onClick={() => openAppModal(app)}
                             className="hover:bg-slate-50 cursor-pointer"
                           >
-                            <td className="py-3 px-4 font-mono-tabular text-xs text-[#174A7E]">
+                            <td className="py-3 px-4 font-mono-tabular text-xs text-[#146B54]">
                               {app.referenceNumber}
                             </td>
-                            <td className="py-3 px-4 font-medium text-[#102B50]">{app.fullName}</td>
+                            <td className="py-3 px-4 font-medium text-[#0B3B2E]">{app.fullName}</td>
                             <td className="py-3 px-4 tabular-nums text-slate-700">{app.phone}</td>
                             <td className="py-3 px-4 text-slate-600">{app.location}</td>
                             <td className="py-3 px-4 text-slate-600">{app.examCategory}</td>
@@ -832,14 +832,14 @@ export function AdminPage() {
             {activeTab === 'appointments' && (
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <h1 className="font-display text-2xl font-bold text-[#102B50]">
+                  <h1 className="font-display text-2xl font-bold text-[#0B3B2E]">
                     Appointment Requests ({filteredAppts.length})
                   </h1>
                   <button
                     type="button"
                     onClick={exportAppointmentsCsv}
                     disabled={filteredAppts.length === 0}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#102B50] rounded-lg hover:bg-[#174A7E] disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0B3B2E] rounded-lg hover:bg-[#146B54] disabled:opacity-50 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Export CSV
@@ -885,7 +885,7 @@ export function AdminPage() {
                   ) : (
                     <table className="w-full text-left border-collapse min-w-[760px]">
                       <thead>
-                        <tr className="border-b border-slate-200 bg-[#F4F6F9] text-xs font-semibold text-slate-600">
+                        <tr className="border-b border-slate-200 bg-[#F4F7F6] text-xs font-semibold text-slate-600">
                           <th className="py-3 px-4">Reference</th>
                           <th className="py-3 px-4">Applicant</th>
                           <th className="py-3 px-4">Type</th>
@@ -901,10 +901,10 @@ export function AdminPage() {
                             onClick={() => openApptModal(appt)}
                             className="hover:bg-slate-50 cursor-pointer"
                           >
-                            <td className="py-3 px-4 font-mono-tabular text-xs text-[#174A7E]">
+                            <td className="py-3 px-4 font-mono-tabular text-xs text-[#146B54]">
                               {appt.referenceNumber}
                             </td>
-                            <td className="py-3 px-4 font-medium text-[#102B50]">{appt.fullName}</td>
+                            <td className="py-3 px-4 font-medium text-[#0B3B2E]">{appt.fullName}</td>
                             <td className="py-3 px-4 text-slate-600">{appt.appointmentType}</td>
                             <td className="py-3 px-4 tabular-nums text-slate-700">{appt.preferredDate}</td>
                             <td className="py-3 px-4 text-slate-600">{appt.mode}</td>
@@ -923,7 +923,7 @@ export function AdminPage() {
             {/* MESSAGES TAB */}
             {activeTab === 'messages' && (
               <div className="space-y-5">
-                <h1 className="font-display text-2xl font-bold text-[#102B50]">
+                <h1 className="font-display text-2xl font-bold text-[#0B3B2E]">
                   Contact Messages ({filteredMsgs.length})
                 </h1>
 
@@ -960,7 +960,7 @@ export function AdminPage() {
                   ) : (
                     <table className="w-full text-left border-collapse min-w-[680px]">
                       <thead>
-                        <tr className="border-b border-slate-200 bg-[#F4F6F9] text-xs font-semibold text-slate-600">
+                        <tr className="border-b border-slate-200 bg-[#F4F7F6] text-xs font-semibold text-slate-600">
                           <th className="py-3 px-4">Reference</th>
                           <th className="py-3 px-4">Name</th>
                           <th className="py-3 px-4">Phone</th>
@@ -976,10 +976,10 @@ export function AdminPage() {
                             onClick={() => openMsgModal(msg)}
                             className="hover:bg-slate-50 cursor-pointer"
                           >
-                            <td className="py-3 px-4 font-mono-tabular text-xs text-[#174A7E]">
+                            <td className="py-3 px-4 font-mono-tabular text-xs text-[#146B54]">
                               {msg.referenceNumber}
                             </td>
-                            <td className="py-3 px-4 font-medium text-[#102B50]">{msg.fullName}</td>
+                            <td className="py-3 px-4 font-medium text-[#0B3B2E]">{msg.fullName}</td>
                             <td className="py-3 px-4 tabular-nums text-slate-700">{msg.phone}</td>
                             <td className="py-3 px-4 text-slate-600">{msg.serviceOfInterest}</td>
                             <td className="py-3 px-4">
@@ -1013,10 +1013,10 @@ export function AdminPage() {
           <div className="bg-white border border-slate-200 rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4 sticky top-0 bg-white">
               <div>
-                <p className="font-mono-tabular text-xs font-medium text-[#174A7E]">
+                <p className="font-mono-tabular text-xs font-medium text-[#146B54]">
                   {selectedApp?.referenceNumber || selectedAppt?.referenceNumber || selectedMsg?.referenceNumber}
                 </p>
-                <h2 className="font-display text-xl font-bold text-[#102B50]">
+                <h2 className="font-display text-xl font-bold text-[#0B3B2E]">
                   {selectedApp?.fullName || selectedAppt?.fullName || selectedMsg?.fullName}
                 </h2>
               </div>
@@ -1039,55 +1039,55 @@ export function AdminPage() {
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                   <div>
                     <dt className="text-xs text-slate-500">Telephone / WhatsApp</dt>
-                    <dd className="font-medium text-[#102B50] tabular-nums">
+                    <dd className="font-medium text-[#0B3B2E] tabular-nums">
                       {selectedApp.phone}
                       {selectedApp.whatsapp ? ` · WA: ${selectedApp.whatsapp}` : ''}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-slate-500">Location</dt>
-                    <dd className="font-medium text-[#102B50]">{selectedApp.location}</dd>
+                    <dd className="font-medium text-[#0B3B2E]">{selectedApp.location}</dd>
                   </div>
                   {selectedApp.guardianName && (
                     <div>
                       <dt className="text-xs text-slate-500">Parent / Guardian</dt>
-                      <dd className="font-medium text-[#102B50]">{selectedApp.guardianName}</dd>
+                      <dd className="font-medium text-[#0B3B2E]">{selectedApp.guardianName}</dd>
                     </div>
                   )}
                   {selectedApp.email && (
                     <div>
                       <dt className="text-xs text-slate-500">Email</dt>
-                      <dd className="font-medium text-[#102B50]">{selectedApp.email}</dd>
+                      <dd className="font-medium text-[#0B3B2E]">{selectedApp.email}</dd>
                     </div>
                   )}
                   <div>
                     <dt className="text-xs text-slate-500">Exam Category / Mode</dt>
-                    <dd className="font-medium text-[#102B50]">
+                    <dd className="font-medium text-[#0B3B2E]">
                       {selectedApp.examCategory} · {selectedApp.tuitionMode}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-slate-500">Schedule / Consultation Date</dt>
-                    <dd className="font-medium text-[#102B50]">
+                    <dd className="font-medium text-[#0B3B2E]">
                       {selectedApp.preferredSchedule || selectedApp.preferredDate || '—'}
                     </dd>
                   </div>
                   <div className="sm:col-span-2">
                     <dt className="text-xs text-slate-500">Services Required</dt>
-                    <dd className="font-medium text-[#102B50] mt-0.5">
+                    <dd className="font-medium text-[#0B3B2E] mt-0.5">
                       {selectedApp.servicesRequired?.join(', ') || '—'}
                     </dd>
                   </div>
                   <div className="sm:col-span-2">
                     <dt className="text-xs text-slate-500">Subjects</dt>
-                    <dd className="font-medium text-[#102B50] mt-0.5">
+                    <dd className="font-medium text-[#0B3B2E] mt-0.5">
                       {selectedApp.subjects?.join(', ') || 'None specified'}
                     </dd>
                   </div>
                   {selectedApp.message && (
                     <div className="sm:col-span-2">
                       <dt className="text-xs text-slate-500">Message</dt>
-                      <dd className="mt-1 p-3 bg-[#F4F6F9] rounded-lg text-slate-700 whitespace-pre-wrap">
+                      <dd className="mt-1 p-3 bg-[#F4F7F6] rounded-lg text-slate-700 whitespace-pre-wrap">
                         {selectedApp.message}
                       </dd>
                     </div>
@@ -1099,34 +1099,34 @@ export function AdminPage() {
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                   <div>
                     <dt className="text-xs text-slate-500">Appointment Type</dt>
-                    <dd className="font-medium text-[#102B50]">{selectedAppt.appointmentType}</dd>
+                    <dd className="font-medium text-[#0B3B2E]">{selectedAppt.appointmentType}</dd>
                   </div>
                   <div>
                     <dt className="text-xs text-slate-500">Topic</dt>
-                    <dd className="font-medium text-[#102B50]">{selectedAppt.topic}</dd>
+                    <dd className="font-medium text-[#0B3B2E]">{selectedAppt.topic}</dd>
                   </div>
                   <div>
                     <dt className="text-xs text-slate-500">Telephone</dt>
-                    <dd className="font-medium text-[#102B50] tabular-nums">{selectedAppt.phone}</dd>
+                    <dd className="font-medium text-[#0B3B2E] tabular-nums">{selectedAppt.phone}</dd>
                   </div>
                   <div>
                     <dt className="text-xs text-slate-500">Location</dt>
-                    <dd className="font-medium text-[#102B50]">{selectedAppt.location}</dd>
+                    <dd className="font-medium text-[#0B3B2E]">{selectedAppt.location}</dd>
                   </div>
                   <div>
                     <dt className="text-xs text-slate-500">Preferred Date / Time</dt>
-                    <dd className="font-medium text-[#102B50]">
+                    <dd className="font-medium text-[#0B3B2E]">
                       {selectedAppt.preferredDate} {selectedAppt.preferredTime ? `· ${selectedAppt.preferredTime}` : ''}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-slate-500">Mode</dt>
-                    <dd className="font-medium text-[#102B50]">{selectedAppt.mode}</dd>
+                    <dd className="font-medium text-[#0B3B2E]">{selectedAppt.mode}</dd>
                   </div>
                   {selectedAppt.notes && (
                     <div className="sm:col-span-2">
                       <dt className="text-xs text-slate-500">Notes</dt>
-                      <dd className="mt-1 p-3 bg-[#F4F6F9] rounded-lg text-slate-700 whitespace-pre-wrap">
+                      <dd className="mt-1 p-3 bg-[#F4F7F6] rounded-lg text-slate-700 whitespace-pre-wrap">
                         {selectedAppt.notes}
                       </dd>
                     </div>
@@ -1138,21 +1138,21 @@ export function AdminPage() {
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                   <div>
                     <dt className="text-xs text-slate-500">Telephone</dt>
-                    <dd className="font-medium text-[#102B50] tabular-nums">{selectedMsg.phone}</dd>
+                    <dd className="font-medium text-[#0B3B2E] tabular-nums">{selectedMsg.phone}</dd>
                   </div>
                   <div>
                     <dt className="text-xs text-slate-500">Service of Interest</dt>
-                    <dd className="font-medium text-[#102B50]">{selectedMsg.serviceOfInterest}</dd>
+                    <dd className="font-medium text-[#0B3B2E]">{selectedMsg.serviceOfInterest}</dd>
                   </div>
                   {selectedMsg.email && (
                     <div className="sm:col-span-2">
                       <dt className="text-xs text-slate-500">Email</dt>
-                      <dd className="font-medium text-[#102B50]">{selectedMsg.email}</dd>
+                      <dd className="font-medium text-[#0B3B2E]">{selectedMsg.email}</dd>
                     </div>
                   )}
                   <div className="sm:col-span-2">
                     <dt className="text-xs text-slate-500">Message</dt>
-                    <dd className="mt-1 p-3 bg-[#F4F6F9] rounded-lg text-slate-700 whitespace-pre-wrap">
+                    <dd className="mt-1 p-3 bg-[#F4F7F6] rounded-lg text-slate-700 whitespace-pre-wrap">
                       {selectedMsg.message}
                     </dd>
                   </div>
@@ -1163,7 +1163,7 @@ export function AdminPage() {
               <div className="pt-5 border-t border-slate-200 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="modal-status" className="block text-xs font-semibold text-[#102B50] mb-1.5">
+                    <label htmlFor="modal-status" className="block text-xs font-semibold text-[#0B3B2E] mb-1.5">
                       Application Status
                     </label>
                     <select
@@ -1206,7 +1206,7 @@ export function AdminPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="modal-notes" className="block text-xs font-semibold text-[#102B50] mb-1.5">
+                  <label htmlFor="modal-notes" className="block text-xs font-semibold text-[#0B3B2E] mb-1.5">
                     Internal Admin Notes
                   </label>
                   <textarea
@@ -1264,7 +1264,7 @@ export function AdminPage() {
                     type="button"
                     onClick={handleSaveStatusUpdate}
                     disabled={savingRecord}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] disabled:opacity-60 cursor-pointer"
                   >
                     {savingRecord && <Loader2 className="w-4 h-4 animate-spin" />}
                     Save Update

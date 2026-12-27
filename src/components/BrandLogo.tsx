@@ -5,11 +5,11 @@ interface BrandLogoProps {
 
 export function BrandLogo({ variant = 'light', compact = false }: BrandLogoProps) {
   const isDarkBg = variant === 'dark';
-  const primaryText = isDarkBg ? 'text-white' : 'text-[#102B50]';
-  const accentText = isDarkBg ? 'text-[#D4A843]' : 'text-[#174A7E]';
-  const emblemBg = isDarkBg ? '#FFFFFF' : '#102B50';
-  const bookStroke = isDarkBg ? '#102B50' : '#FFFFFF';
-  const gold = '#D4A843';
+  const primaryText = isDarkBg ? 'text-white' : 'text-[#0B3B2E]';
+  const accentText = isDarkBg ? 'text-[#F59E0B]' : 'text-[#146B54]';
+  const emblemBg = isDarkBg ? '#FFFFFF' : '#0B3B2E';
+  const bookStroke = isDarkBg ? '#0B3B2E' : '#FFFFFF';
+  const gold = '#F59E0B';
 
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">

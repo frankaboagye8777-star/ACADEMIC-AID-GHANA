@@ -201,9 +201,9 @@ export function ApplicationForm({
   }
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-sm text-[#102B50] bg-white border border-slate-300 rounded-lg focus:border-[#174A7E] focus:ring-2 focus:ring-[#174A7E]/15 transition-smooth placeholder:text-slate-400';
+    'w-full px-3.5 py-2.5 text-sm text-[#0B3B2E] bg-white border border-slate-300 rounded-lg focus:border-[#146B54] focus:ring-2 focus:ring-[#146B54]/15 transition-smooth placeholder:text-slate-400';
 
-  const labelBase = 'block text-sm font-medium text-[#102B50] mb-1.5';
+  const labelBase = 'block text-sm font-medium text-[#0B3B2E] mb-1.5';
 
   return (
     <form
@@ -214,7 +214,7 @@ export function ApplicationForm({
       {(heading || subheading) && (
         <div className="border-b border-slate-200 pb-5">
           {heading && (
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102B50]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3B2E]">
               {heading}
             </h2>
           )}
@@ -226,7 +226,7 @@ export function ApplicationForm({
 
       {/* Personal Information */}
       <fieldset className="space-y-5">
-        <legend className="text-base font-semibold text-[#102B50] pb-2 border-b border-slate-100 w-full">
+        <legend className="text-base font-semibold text-[#0B3B2E] pb-2 border-b border-slate-100 w-full">
           {isTuition ? 'Student & Contact Details' : 'Personal Information'}
         </legend>
 
@@ -379,7 +379,7 @@ export function ApplicationForm({
 
       {/* Application Details */}
       <fieldset className="space-y-5">
-        <legend className="text-base font-semibold text-[#102B50] pb-2 border-b border-slate-100 w-full">
+        <legend className="text-base font-semibold text-[#0B3B2E] pb-2 border-b border-slate-100 w-full">
           Application Details
         </legend>
 
@@ -463,8 +463,8 @@ export function ApplicationForm({
                     key={service}
                     className={`flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg border text-sm cursor-pointer transition-smooth ${
                       checked
-                        ? 'border-[#174A7E] bg-[#174A7E]/5 text-[#102B50] font-medium'
-                        : 'border-slate-200 hover:bg-[#F4F6F9] text-slate-700'
+                        ? 'border-[#146B54] bg-[#146B54]/5 text-[#0B3B2E] font-medium'
+                        : 'border-slate-200 hover:bg-[#F4F7F6] text-slate-700'
                     }`}
                   >
                     <input
@@ -478,7 +478,7 @@ export function ApplicationForm({
                           setServicesRequired,
                         )
                       }
-                      className="mt-0.5 accent-[#102B50]"
+                      className="mt-0.5 accent-[#0B3B2E]"
                     />
                     <span>{service}</span>
                   </label>
@@ -508,8 +508,8 @@ export function ApplicationForm({
                   key={subj.id}
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm cursor-pointer transition-smooth ${
                     checked
-                      ? 'border-[#D4A843] bg-[#F8F0DB]/55 text-[#102B50] font-medium'
-                      : 'border-slate-200 hover:bg-[#F4F6F9] text-slate-700'
+                      ? 'border-[#F59E0B] bg-[#FEF3C7]/55 text-[#0B3B2E] font-medium'
+                      : 'border-slate-200 hover:bg-[#F4F7F6] text-slate-700'
                   }`}
                 >
                   <input
@@ -523,7 +523,7 @@ export function ApplicationForm({
                         setSelectedSubjects,
                       )
                     }
-                    className="accent-[#102B50]"
+                    className="accent-[#0B3B2E]"
                   />
                   <span className="truncate">{subj.name}</span>
                 </label>
@@ -553,8 +553,8 @@ export function ApplicationForm({
 
       {/* Privacy Notice & Consent */}
       <div className="space-y-4 pt-2 border-t border-slate-200">
-        <div className="flex items-start gap-2.5 text-xs text-slate-600 bg-[#F4F6F9] rounded-lg px-4 py-3">
-          <ShieldCheck className="w-4 h-4 text-[#174A7E] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="flex items-start gap-2.5 text-xs text-slate-600 bg-[#F4F7F6] rounded-lg px-4 py-3">
+          <ShieldCheck className="w-4 h-4 text-[#146B54] shrink-0 mt-0.5" aria-hidden="true" />
           <p>
             Please do not submit fingerprint images, biometric templates, passwords, or sensitive identity documents through this form. Information submitted here is restricted to authorized Academic Aid Ghana staff only.
           </p>
@@ -565,11 +565,11 @@ export function ApplicationForm({
             type="checkbox"
             checked={privacyConsent}
             onChange={(e) => setPrivacyConsent(e.target.checked)}
-            className="mt-1 accent-[#102B50] w-4 h-4 shrink-0"
+            className="mt-1 accent-[#0B3B2E] w-4 h-4 shrink-0"
           />
           <span>
             I consent to Academic Aid Ghana collecting and storing this information solely to respond to my enquiry or application in accordance with the{' '}
-            <Link to="/privacy-policy" className="text-[#174A7E] font-medium underline hover:text-[#102B50]">
+            <Link to="/privacy-policy" className="text-[#146B54] font-medium underline hover:text-[#0B3B2E]">
               Privacy Policy
             </Link>
             . <span className="text-red-600">*</span>
@@ -594,7 +594,7 @@ export function ApplicationForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] disabled:opacity-60 disabled:cursor-not-allowed transition-smooth cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] disabled:opacity-60 disabled:cursor-not-allowed transition-smooth cursor-pointer"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
           {submitting

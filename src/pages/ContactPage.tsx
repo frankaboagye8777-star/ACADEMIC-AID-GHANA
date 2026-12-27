@@ -79,7 +79,7 @@ export function ContactPage() {
   };
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-sm text-[#102B50] bg-white border border-slate-300 rounded-lg focus:border-[#174A7E] focus:ring-2 focus:ring-[#174A7E]/15 transition-smooth placeholder:text-slate-400';
+    'w-full px-3.5 py-2.5 text-sm text-[#0B3B2E] bg-white border border-slate-300 rounded-lg focus:border-[#146B54] focus:ring-2 focus:ring-[#146B54]/15 transition-smooth placeholder:text-slate-400';
 
   const { lat, lng } = BUSINESS.mapCoords;
   const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.04}%2C${lat - 0.03}%2C${lng + 0.04}%2C${lat + 0.03}&layer=mapnik&marker=${lat}%2C${lng}`;
@@ -92,9 +92,9 @@ export function ContactPage() {
         description="Contact Academic Aid Ghana on 0555778319 or WhatsApp +233555778319. Located in Dunkwa-on-Offin, Ghana, West Africa."
       />
 
-      <section className="bg-[#102B50] text-white py-14 lg:py-16">
+      <section className="bg-[#0B3B2E] text-white py-14 lg:py-16">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs sm:text-sm font-medium text-[#D4A843] mb-2">
+          <p className="text-xs sm:text-sm font-medium text-[#F59E0B] mb-2">
             Contact Us
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-bold">
@@ -106,7 +106,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="py-14 lg:py-20 bg-[#F4F6F9]">
+      <section className="py-14 lg:py-20 bg-[#F4F7F6]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Contact Form */}
           <div className="lg:col-span-7">
@@ -126,7 +126,7 @@ export function ContactPage() {
                 className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5"
               >
                 <div className="border-b border-slate-200 pb-4">
-                  <h2 className="font-display text-2xl font-bold text-[#102B50]">
+                  <h2 className="font-display text-2xl font-bold text-[#0B3B2E]">
                     Send Us a Message
                   </h2>
                   <p className="mt-1 text-sm text-slate-600">
@@ -136,7 +136,7 @@ export function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="contact-name" className="block text-sm font-medium text-[#102B50] mb-1.5">
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-[#0B3B2E] mb-1.5">
                       Full Name <span className="text-red-600">*</span>
                     </label>
                     <input
@@ -152,7 +152,7 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-phone" className="block text-sm font-medium text-[#102B50] mb-1.5">
+                    <label htmlFor="contact-phone" className="block text-sm font-medium text-[#0B3B2E] mb-1.5">
                       Phone Number <span className="text-red-600">*</span>
                     </label>
                     <input
@@ -170,7 +170,7 @@ export function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="contact-email" className="block text-sm font-medium text-[#102B50] mb-1.5">
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-[#0B3B2E] mb-1.5">
                       Email Address <span className="text-xs font-normal text-slate-500">(optional)</span>
                     </label>
                     <input
@@ -186,7 +186,7 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-service" className="block text-sm font-medium text-[#102B50] mb-1.5">
+                    <label htmlFor="contact-service" className="block text-sm font-medium text-[#0B3B2E] mb-1.5">
                       Service of Interest
                     </label>
                     <select
@@ -206,7 +206,7 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium text-[#102B50] mb-1.5">
+                  <label htmlFor="contact-message" className="block text-sm font-medium text-[#0B3B2E] mb-1.5">
                     Message <span className="text-red-600">*</span>
                   </label>
                   <textarea
@@ -234,7 +234,7 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] disabled:opacity-60 disabled:cursor-not-allowed transition-smooth cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] disabled:opacity-60 disabled:cursor-not-allowed transition-smooth cursor-pointer"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
                   {submitting ? 'Sending Message...' : 'Send Message'}
@@ -247,22 +247,22 @@ export function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 space-y-5">
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#102B50]">
+                <h2 className="font-display text-2xl font-bold text-[#0B3B2E]">
                   {BUSINESS.name}
                 </h2>
-                <p className="text-sm font-medium text-[#BC9130] mt-1">
+                <p className="text-sm font-medium text-[#D97706] mt-1">
                   {BUSINESS.tagline}
                 </p>
               </div>
 
               <div className="space-y-4 pt-3 border-t border-slate-100 text-sm">
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#174A7E] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Phone className="w-5 h-5 text-[#146B54] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="text-xs text-slate-500">Telephone</p>
                     <a
                       href={BUSINESS.phoneHref}
-                      className="font-semibold text-[#102B50] hover:text-[#174A7E] tabular-nums"
+                      className="font-semibold text-[#0B3B2E] hover:text-[#146B54] tabular-nums"
                     >
                       {BUSINESS.phoneDisplay}
                     </a>
@@ -277,7 +277,7 @@ export function ContactPage() {
                       href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-[#102B50] hover:text-[#16A34A] tabular-nums"
+                      className="font-semibold text-[#0B3B2E] hover:text-[#16A34A] tabular-nums"
                     >
                       {BUSINESS.whatsappNumber}
                     </a>
@@ -285,10 +285,10 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#D4A843] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="text-xs text-slate-500">Location</p>
-                    <p className="font-semibold text-[#102B50]">{BUSINESS.location}</p>
+                    <p className="font-semibold text-[#0B3B2E]">{BUSINESS.location}</p>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Please call or message ahead to confirm directions for in-person visits.
                     </p>
@@ -300,14 +300,14 @@ export function ContactPage() {
             {/* Map centered on Dunkwa-on-Offin */}
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
               <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
-                <span className="text-sm font-semibold text-[#102B50]">
+                <span className="text-sm font-semibold text-[#0B3B2E]">
                   Dunkwa-on-Offin Area Map
                 </span>
                 <a
                   href={externalMapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#174A7E] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#146B54] hover:underline"
                 >
                   Open Larger Map
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

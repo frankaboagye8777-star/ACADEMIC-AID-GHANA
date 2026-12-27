@@ -27,18 +27,18 @@ export function SubmissionSuccess({
           <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
         </div>
         <div className="space-y-2 flex-1">
-          <h3 className="font-display text-2xl font-bold text-[#102B50]">
+          <h3 className="font-display text-2xl font-bold text-[#0B3B2E]">
             {title}
           </h3>
           <p className="text-sm text-slate-600 leading-relaxed">{summary}</p>
         </div>
       </div>
 
-      <div className="mt-6 bg-[#F4F6F9] border border-slate-200 rounded-lg px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div className="mt-6 bg-[#F4F7F6] border border-slate-200 rounded-lg px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <span className="text-xs font-medium text-slate-600">
           Your Application Reference Number
         </span>
-        <span className="font-mono-tabular text-lg font-medium text-[#102B50] tracking-wider">
+        <span className="font-mono-tabular text-lg font-medium text-[#0B3B2E] tracking-wider">
           {referenceNumber}
         </span>
       </div>
@@ -60,7 +60,7 @@ export function SubmissionSuccess({
         <button
           type="button"
           onClick={onReset}
-          className="px-5 py-2.5 text-sm font-medium text-[#102B50] border border-slate-300 rounded-lg hover:bg-[#F4F6F9] transition-smooth cursor-pointer"
+          className="px-5 py-2.5 text-sm font-medium text-[#0B3B2E] border border-slate-300 rounded-lg hover:bg-[#F4F7F6] transition-smooth cursor-pointer"
         >
           {resetLabel}
         </button>

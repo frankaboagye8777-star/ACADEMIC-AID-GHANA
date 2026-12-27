@@ -117,7 +117,7 @@ export function SubjectsManager() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#102B50]">Manage Tuition Subjects</h2>
+          <h2 className="font-display text-2xl font-bold text-[#0B3B2E]">Manage Tuition Subjects</h2>
           <p className="text-sm text-slate-600">
             Subjects saved here appear automatically on the Tuition Services page and application forms.
           </p>
@@ -126,7 +126,7 @@ export function SubjectsManager() {
           type="button"
           onClick={handleSeedDefaults}
           disabled={saving}
-          className="px-4 py-2 text-xs font-semibold text-[#102B50] border border-slate-300 bg-white rounded-lg hover:bg-slate-50 transition-smooth cursor-pointer"
+          className="px-4 py-2 text-xs font-semibold text-[#0B3B2E] border border-slate-300 bg-white rounded-lg hover:bg-slate-50 transition-smooth cursor-pointer"
         >
           Sync Starter Subjects
         </button>
@@ -149,7 +149,7 @@ export function SubjectsManager() {
         className="bg-white border border-slate-200 rounded-xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-4 items-end"
       >
         <div>
-          <label htmlFor="subj-name" className="block text-xs font-semibold text-[#102B50] mb-1">
+          <label htmlFor="subj-name" className="block text-xs font-semibold text-[#0B3B2E] mb-1">
             Subject Name
           </label>
           <input
@@ -163,7 +163,7 @@ export function SubjectsManager() {
           />
         </div>
         <div>
-          <label htmlFor="subj-cat" className="block text-xs font-semibold text-[#102B50] mb-1">
+          <label htmlFor="subj-cat" className="block text-xs font-semibold text-[#0B3B2E] mb-1">
             Category
           </label>
           <select
@@ -177,7 +177,7 @@ export function SubjectsManager() {
           </select>
         </div>
         <div>
-          <label htmlFor="subj-levels" className="block text-xs font-semibold text-[#102B50] mb-1">
+          <label htmlFor="subj-levels" className="block text-xs font-semibold text-[#0B3B2E] mb-1">
             Level Note
           </label>
           <input
@@ -193,7 +193,7 @@ export function SubjectsManager() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] disabled:opacity-60 cursor-pointer"
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
           Add Subject
@@ -203,7 +203,7 @@ export function SubjectsManager() {
       <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
         <table className="w-full text-left border-collapse min-w-[600px]">
           <thead>
-            <tr className="border-b border-slate-200 bg-[#F4F6F9] text-xs font-semibold text-slate-600">
+            <tr className="border-b border-slate-200 bg-[#F4F7F6] text-xs font-semibold text-slate-600">
               <th className="py-3 px-4">Subject</th>
               <th className="py-3 px-4">Category</th>
               <th className="py-3 px-4">Level</th>
@@ -214,7 +214,7 @@ export function SubjectsManager() {
           <tbody className="divide-y divide-slate-100 text-sm">
             {subjects.map((subject) => (
               <tr key={subject.id} className="hover:bg-slate-50/70">
-                <td className="py-3 px-4 font-medium text-[#102B50]">{subject.name}</td>
+                <td className="py-3 px-4 font-medium text-[#0B3B2E]">{subject.name}</td>
                 <td className="py-3 px-4 text-slate-600">{subject.category}</td>
                 <td className="py-3 px-4 text-slate-600">{subject.levels}</td>
                 <td className="py-3 px-4">
@@ -315,7 +315,7 @@ export function ServicesManager() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl font-bold text-[#102B50]">Manage Service Descriptions</h2>
+        <h2 className="font-display text-2xl font-bold text-[#0B3B2E]">Manage Service Descriptions</h2>
         <p className="text-sm text-slate-600">
           Edit the titles and summary text displayed for the five featured services on the homepage.
         </p>
@@ -339,14 +339,14 @@ export function ServicesManager() {
           return (
             <div key={base.id} className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
               <div className="flex items-center justify-between gap-4">
-                <span className="font-mono-tabular text-xs font-medium text-[#BC9130]">
+                <span className="font-mono-tabular text-xs font-medium text-[#D97706]">
                   Service {base.number}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleSave(base.id)}
                   disabled={savingId === base.id}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#102B50] rounded-lg hover:bg-[#174A7E] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0B3B2E] rounded-lg hover:bg-[#146B54] disabled:opacity-60 cursor-pointer"
                 >
                   {savingId === base.id ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -368,7 +368,7 @@ export function ServicesManager() {
                     }))
                   }
                   aria-label={`Title for service ${base.number}`}
-                  className="w-full px-3 py-2 text-sm font-semibold text-[#102B50] border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-2 text-sm font-semibold text-[#0B3B2E] border border-slate-300 rounded-lg"
                 />
                 <textarea
                   rows={2}

@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-900: #102B50;
-  --color-navy-950: #0B1E38;
-  --color-royal-700: #174A7E;
-  --color-royal-600: #1F5B99;
-  --color-gold-500: #D4A843;
-  --color-gold-600: #BC9130;
-  --color-gold-100: #F8F0DB;
-  --color-surface: #F4F6F9;
+  --color-brand-dark: #0B3B2E;
+  --color-brand-deeper: #07281F;
+  --color-brand-primary: #146B54;
+  --color-brand-primary-hover: #1C8368;
+  --color-brand-accent: #F59E0B;
+  --color-brand-accent-hover: #D97706;
+  --color-brand-accent-soft: #FEF3C7;
+  --color-surface: #F4F7F6;
 
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -19,7 +19,7 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color: #102B50;
+    color: #0B3B2E;
     background-color: #FFFFFF;
   }
 
@@ -28,11 +28,11 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: #174A7E;
+    outline-color: #146B54;
   }
 
   :focus-visible {
-    outline: 2px solid #D4A843;
+    outline: 2px solid #F59E0B;
     outline-offset: 2px;
   }
 

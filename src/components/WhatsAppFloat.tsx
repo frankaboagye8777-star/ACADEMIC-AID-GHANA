@@ -21,7 +21,7 @@ export function WhatsAppFloat() {
           role="dialog"
           aria-label="WhatsApp enquiry options"
         >
-          <div className="bg-[#102B50] px-4 py-3 flex items-center justify-between text-white">
+          <div className="bg-[#0B3B2E] px-4 py-3 flex items-center justify-between text-white">
             <div>
               <p className="text-sm font-semibold">Chat on WhatsApp</p>
               <p className="text-xs text-slate-300 tabular-nums">{BUSINESS.whatsappNumber}</p>
@@ -43,7 +43,7 @@ export function WhatsAppFloat() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-[#102B50] hover:bg-[#F4F6F9] rounded-lg transition-smooth"
+                className="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-[#0B3B2E] hover:bg-[#F4F7F6] rounded-lg transition-smooth"
               >
                 <span>{topic.label}</span>
                 <MessageCircle className="w-4 h-4 text-[#16A34A] shrink-0" aria-hidden="true" />

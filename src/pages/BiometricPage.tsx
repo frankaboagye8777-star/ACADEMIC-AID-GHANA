@@ -17,10 +17,10 @@ export function BiometricPage() {
         description="Book scheduled biometric registration assistance and procedural guidance in Dunkwa-on-Offin. We never collect fingerprints or sensitive ID scans online."
       />
 
-      <section className="bg-[#102B50] text-white py-14 lg:py-20">
+      <section className="bg-[#0B3B2E] text-white py-14 lg:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-xs sm:text-sm font-medium text-[#D4A843] mb-3">
+            <p className="text-xs sm:text-sm font-medium text-[#F59E0B] mb-3">
               Biometric Registration Services
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold leading-tight">
@@ -33,7 +33,7 @@ export function BiometricPage() {
               <button
                 type="button"
                 onClick={scrollToBooking}
-                className="px-6 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth cursor-pointer"
+                className="px-6 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth cursor-pointer"
               >
                 Book Biometric Assistance
               </button>
@@ -43,7 +43,7 @@ export function BiometricPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white border border-white/30 rounded-lg hover:bg-white/10 transition-smooth"
               >
-                <MessageCircle className="w-4 h-4 text-[#D4A843]" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
                 Ask on WhatsApp
               </a>
             </div>
@@ -66,7 +66,7 @@ export function BiometricPage() {
       <section className="py-16 bg-white">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-6 space-y-6">
-            <h2 className="font-display text-3xl font-bold text-[#102B50]">
+            <h2 className="font-display text-3xl font-bold text-[#0B3B2E]">
               Service Overview &amp; Procedure Guidance
             </h2>
             <p className="text-slate-600 leading-relaxed">
@@ -80,7 +80,7 @@ export function BiometricPage() {
                 'Clear communication for parents and guardians assisting younger candidates',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#D4A843] mt-0.5 shrink-0" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-[#F59E0B] mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -88,9 +88,9 @@ export function BiometricPage() {
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <div className="bg-[#F4F6F9] border border-slate-200 rounded-xl p-6 space-y-4">
-              <div className="flex items-center gap-2.5 text-[#102B50]">
-                <ShieldCheck className="w-5 h-5 text-[#174A7E]" aria-hidden="true" />
+            <div className="bg-[#F4F7F6] border border-slate-200 rounded-xl p-6 space-y-4">
+              <div className="flex items-center gap-2.5 text-[#0B3B2E]">
+                <ShieldCheck className="w-5 h-5 text-[#146B54]" aria-hidden="true" />
                 <h3 className="font-display text-lg font-bold">Strict Candidate Privacy Protection</h3>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
@@ -99,15 +99,15 @@ export function BiometricPage() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
-              <div className="flex items-center gap-2 text-[#102B50] font-semibold text-sm">
-                <CalendarCheck className="w-4 h-4 text-[#D4A843]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-[#0B3B2E] font-semibold text-sm">
+                <CalendarCheck className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
                 Direct Assistance Contact
               </div>
               <p className="text-sm text-slate-600">
                 Location: {BUSINESS.location}
               </p>
               <div className="flex flex-wrap gap-4 text-sm font-medium pt-1">
-                <a href={BUSINESS.phoneHref} className="inline-flex items-center gap-1.5 text-[#174A7E] hover:text-[#102B50] tabular-nums">
+                <a href={BUSINESS.phoneHref} className="inline-flex items-center gap-1.5 text-[#146B54] hover:text-[#0B3B2E] tabular-nums">
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   {BUSINESS.phoneDisplay}
                 </a>
@@ -122,14 +122,14 @@ export function BiometricPage() {
                 </a>
               </div>
               <p className="text-xs text-slate-500 pt-2 border-t border-slate-100">
-                Read our <Link to="/privacy-policy" className="underline text-[#174A7E]">Privacy Policy</Link> to learn how appointment details are handled.
+                Read our <Link to="/privacy-policy" className="underline text-[#146B54]">Privacy Policy</Link> to learn how appointment details are handled.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="book-biometric" className="py-16 bg-[#F4F6F9] border-t border-slate-200">
+      <section id="book-biometric" className="py-16 bg-[#F4F7F6] border-t border-slate-200">
         <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8">
           <AppointmentForm
             appointmentType="Biometric Assistance"

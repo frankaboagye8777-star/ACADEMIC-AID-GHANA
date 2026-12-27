@@ -1,10 +1,10 @@
 import type { ApplicationStatus } from '../../types';
 
 const STATUS_STYLES: Record<ApplicationStatus, string> = {
-  New: 'text-[#174A7E] bg-[#174A7E]/10',
+  New: 'text-[#146B54] bg-[#146B54]/10',
   Contacted: 'text-indigo-800 bg-indigo-50',
   Pending: 'text-amber-800 bg-amber-50',
-  'In Progress': 'text-[#102B50] bg-[#F8F0DB]',
+  'In Progress': 'text-[#0B3B2E] bg-[#FEF3C7]',
   Completed: 'text-emerald-800 bg-emerald-50',
   Cancelled: 'text-red-800 bg-red-50',
 };

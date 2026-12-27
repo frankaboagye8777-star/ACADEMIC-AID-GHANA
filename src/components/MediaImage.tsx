@@ -21,11 +21,11 @@ export function MediaImage({
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#102B50] to-[#174A7E] text-white p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0B3B2E] to-[#146B54] text-white p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <BookOpen className="w-8 h-8 text-[#D4A843] mb-2" aria-hidden="true" />
+        <BookOpen className="w-8 h-8 text-[#F59E0B] mb-2" aria-hidden="true" />
         <span className="text-sm font-medium tracking-wide text-white/90">
           {fallbackTitle}
         </span>

@@ -68,8 +68,8 @@ export function Navbar() {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `text-sm font-medium whitespace-nowrap shrink-0 transition-smooth py-1 border-b-2 ${
       isActive
-        ? 'text-[#102B50] border-[#D4A843]'
-        : 'text-slate-700 border-transparent hover:text-[#102B50] hover:border-slate-300'
+        ? 'text-[#0B3B2E] border-[#F59E0B]'
+        : 'text-slate-700 border-transparent hover:text-[#0B3B2E] hover:border-slate-300'
     }`;
 
   return (
@@ -106,8 +106,8 @@ export function Navbar() {
               aria-haspopup="menu"
               className={`inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap shrink-0 transition-smooth py-1 border-b-2 cursor-pointer ${
                 isServiceRoute
-                  ? 'text-[#102B50] border-[#D4A843]'
-                  : 'text-slate-700 border-transparent hover:text-[#102B50] hover:border-slate-300'
+                  ? 'text-[#0B3B2E] border-[#F59E0B]'
+                  : 'text-slate-700 border-transparent hover:text-[#0B3B2E] hover:border-slate-300'
               }`}
             >
               Services
@@ -128,11 +128,11 @@ export function Navbar() {
                       key={item.to}
                       to={item.to}
                       role="menuitem"
-                      className={`block px-4 py-2.5 transition-smooth hover:bg-[#F4F6F9] ${
-                        location.pathname === item.to ? 'bg-[#F4F6F9]' : ''
+                      className={`block px-4 py-2.5 transition-smooth hover:bg-[#F4F7F6] ${
+                        location.pathname === item.to ? 'bg-[#F4F7F6]' : ''
                       }`}
                     >
-                      <span className="block text-sm font-semibold text-[#102B50]">
+                      <span className="block text-sm font-semibold text-[#0B3B2E]">
                         {item.label}
                       </span>
                       <span className="block text-xs text-slate-500 mt-0.5">
@@ -157,14 +157,14 @@ export function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/apply"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth whitespace-nowrap shrink-0"
           >
             Register Now
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#102B50] hover:bg-[#F4F6F9] transition-smooth cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#0B3B2E] hover:bg-[#F4F7F6] transition-smooth cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -185,8 +185,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-smooth min-h-[44px] ${
                     isActive
-                      ? 'bg-[#F4F6F9] text-[#102B50] font-semibold'
-                      : 'text-slate-700 hover:bg-[#F4F6F9] hover:text-[#102B50]'
+                      ? 'bg-[#F4F7F6] text-[#0B3B2E] font-semibold'
+                      : 'text-slate-700 hover:bg-[#F4F7F6] hover:text-[#0B3B2E]'
                   }`
                 }
               >
@@ -197,15 +197,15 @@ export function Navbar() {
             <div className="pt-4 mt-3 border-t border-slate-200 space-y-2.5 px-1">
               <Link
                 to="/apply"
-                className="flex items-center justify-center w-full py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth"
+                className="flex items-center justify-center w-full py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth"
               >
                 Register Now
               </Link>
               <div className="flex items-center justify-between text-xs text-slate-600 px-2 pt-1">
-                <a href={BUSINESS.phoneHref} className="font-medium hover:text-[#102B50] py-1">
+                <a href={BUSINESS.phoneHref} className="font-medium hover:text-[#0B3B2E] py-1">
                   Call {BUSINESS.phoneDisplay}
                 </a>
-                <Link to="/admin" className="font-medium text-[#174A7E] hover:underline py-1">
+                <Link to="/admin" className="font-medium text-[#146B54] hover:underline py-1">
                   Admin Portal
                 </Link>
               </div>

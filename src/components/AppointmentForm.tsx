@@ -135,8 +135,8 @@ export function AppointmentForm({
   }
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-sm text-[#102B50] bg-white border border-slate-300 rounded-lg focus:border-[#174A7E] focus:ring-2 focus:ring-[#174A7E]/15 transition-smooth placeholder:text-slate-400';
-  const labelBase = 'block text-sm font-medium text-[#102B50] mb-1.5';
+    'w-full px-3.5 py-2.5 text-sm text-[#0B3B2E] bg-white border border-slate-300 rounded-lg focus:border-[#146B54] focus:ring-2 focus:ring-[#146B54]/15 transition-smooth placeholder:text-slate-400';
+  const labelBase = 'block text-sm font-medium text-[#0B3B2E] mb-1.5';
 
   return (
     <form
@@ -145,13 +145,13 @@ export function AppointmentForm({
       className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6"
     >
       <div className="border-b border-slate-200 pb-4">
-        <h2 className="font-display text-2xl font-bold text-[#102B50]">{heading}</h2>
+        <h2 className="font-display text-2xl font-bold text-[#0B3B2E]">{heading}</h2>
         <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{subheading}</p>
       </div>
 
       {privacyNote && (
-        <div className="flex items-start gap-2.5 text-xs text-[#102B50] bg-[#F8F0DB]/55 border border-[#D4A843]/40 rounded-lg px-4 py-3">
-          <ShieldCheck className="w-4 h-4 text-[#BC9130] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="flex items-start gap-2.5 text-xs text-[#0B3B2E] bg-[#FEF3C7]/55 border border-[#F59E0B]/40 rounded-lg px-4 py-3">
+          <ShieldCheck className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-relaxed">{privacyNote}</p>
         </div>
       )}
@@ -309,11 +309,11 @@ export function AppointmentForm({
             type="checkbox"
             checked={privacyConsent}
             onChange={(e) => setPrivacyConsent(e.target.checked)}
-            className="mt-1 accent-[#102B50] w-4 h-4 shrink-0"
+            className="mt-1 accent-[#0B3B2E] w-4 h-4 shrink-0"
           />
           <span>
             I agree to the{' '}
-            <Link to="/privacy-policy" className="text-[#174A7E] font-medium underline">
+            <Link to="/privacy-policy" className="text-[#146B54] font-medium underline">
               Privacy Policy
             </Link>{' '}
             and consent to Academic Aid Ghana contacting me about this appointment.{' '}
@@ -338,7 +338,7 @@ export function AppointmentForm({
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] disabled:opacity-60 disabled:cursor-not-allowed transition-smooth cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] disabled:opacity-60 disabled:cursor-not-allowed transition-smooth cursor-pointer"
       >
         {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
         {submitting ? 'Sending Request...' : buttonLabel}

@@ -27,9 +27,9 @@ export function ApplyPage() {
         description="Submit your private WASSCE or BECE registration guidance enquiry, tuition application, or consultation request online and receive a unique reference number."
       />
 
-      <section className="bg-[#102B50] text-white py-12 lg:py-16">
+      <section className="bg-[#0B3B2E] text-white py-12 lg:py-16">
         <div className="max-w-[1060px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs sm:text-sm font-medium text-[#D4A843] mb-2">
+          <p className="text-xs sm:text-sm font-medium text-[#F59E0B] mb-2">
             Apply Online <span aria-hidden="true" className="mx-1.5 text-white/40">·</span> Secure Submission
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold">
@@ -41,7 +41,7 @@ export function ApplyPage() {
         </div>
       </section>
 
-      <section className="py-12 lg:py-16 bg-[#F4F6F9]">
+      <section className="py-12 lg:py-16 bg-[#F4F7F6]">
         <div className="max-w-[1060px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8">
             <ApplicationForm key={mode} mode={mode} />
@@ -49,7 +49,7 @@ export function ApplyPage() {
 
           <aside className="lg:col-span-4 space-y-6">
             <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-              <h2 className="font-display text-lg font-bold text-[#102B50]">
+              <h2 className="font-display text-lg font-bold text-[#0B3B2E]">
                 Need Help Completing This Form?
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
@@ -58,9 +58,9 @@ export function ApplyPage() {
               <div className="space-y-2.5 pt-1 text-sm">
                 <a
                   href={BUSINESS.phoneHref}
-                  className="flex items-center gap-2.5 font-medium text-[#102B50] hover:text-[#174A7E] py-1 tabular-nums"
+                  className="flex items-center gap-2.5 font-medium text-[#0B3B2E] hover:text-[#146B54] py-1 tabular-nums"
                 >
-                  <Phone className="w-4 h-4 text-[#D4A843]" aria-hidden="true" />
+                  <Phone className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
                   {BUSINESS.phoneDisplay}
                 </a>
                 <a
@@ -83,8 +83,8 @@ export function ApplyPage() {
               </div>
             </div>
 
-            <div className="bg-[#102B50] text-white rounded-xl p-6 space-y-2.5">
-              <h3 className="text-sm font-semibold text-[#D4A843]">What Happens Next?</h3>
+            <div className="bg-[#0B3B2E] text-white rounded-xl p-6 space-y-2.5">
+              <h3 className="text-sm font-semibold text-[#F59E0B]">What Happens Next?</h3>
               <ol className="text-xs text-slate-200 space-y-2 leading-relaxed list-decimal list-inside">
                 <li>Your application is saved securely in our database.</li>
                 <li>You receive a unique reference number on screen.</li>

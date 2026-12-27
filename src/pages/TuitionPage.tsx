@@ -49,10 +49,10 @@ export function TuitionPage() {
         description="Quality WASSCE and BECE tuition in Mathematics, English, Integrated Science, Social Studies, and elective subjects. Physical classes in Dunkwa-on-Offin and online across Ghana."
       />
 
-      <section className="bg-[#102B50] text-white py-14 lg:py-20">
+      <section className="bg-[#0B3B2E] text-white py-14 lg:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-xs sm:text-sm font-medium text-[#D4A843] mb-3">
+            <p className="text-xs sm:text-sm font-medium text-[#F59E0B] mb-3">
               Tuition Services
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold leading-tight">
@@ -65,7 +65,7 @@ export function TuitionPage() {
               <button
                 type="button"
                 onClick={scrollToForm}
-                className="px-6 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth cursor-pointer"
+                className="px-6 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth cursor-pointer"
               >
                 Enrol for Tuition
               </button>
@@ -75,7 +75,7 @@ export function TuitionPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white border border-white/30 rounded-lg hover:bg-white/10 transition-smooth"
               >
-                <MessageCircle className="w-4 h-4 text-[#D4A843]" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
                 Ask About Schedules
               </a>
             </div>
@@ -99,7 +99,7 @@ export function TuitionPage() {
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <h2 className="font-display text-3xl font-bold text-[#102B50]">
+            <h2 className="font-display text-3xl font-bold text-[#0B3B2E]">
               Academic Subjects Offered
             </h2>
             <p className="mt-3 text-slate-600 leading-relaxed">
@@ -108,15 +108,15 @@ export function TuitionPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-5 bg-[#102B50] text-white rounded-xl p-7">
-              <h3 className="font-display text-xl font-bold text-[#D4A843] mb-5">
+            <div className="lg:col-span-5 bg-[#0B3B2E] text-white rounded-xl p-7">
+              <h3 className="font-display text-xl font-bold text-[#F59E0B] mb-5">
                 Core Subjects
               </h3>
               <ul className="space-y-3">
                 {coreSubjects.map((s) => (
                   <li key={s.id} className="flex items-center justify-between border-b border-white/10 pb-2.5 text-sm">
                     <span className="flex items-center gap-2.5 font-medium">
-                      <Check className="w-4 h-4 text-[#D4A843] shrink-0" aria-hidden="true" />
+                      <Check className="w-4 h-4 text-[#F59E0B] shrink-0" aria-hidden="true" />
                       {s.name}
                     </span>
                     <span className="text-xs text-slate-300">{s.levels}</span>
@@ -125,8 +125,8 @@ export function TuitionPage() {
               </ul>
             </div>
 
-            <div className="lg:col-span-7 bg-[#F4F6F9] border border-slate-200 rounded-xl p-7">
-              <h3 className="font-display text-xl font-bold text-[#102B50] mb-5">
+            <div className="lg:col-span-7 bg-[#F4F7F6] border border-slate-200 rounded-xl p-7">
+              <h3 className="font-display text-xl font-bold text-[#0B3B2E] mb-5">
                 Elective &amp; Other Subjects
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
@@ -135,7 +135,7 @@ export function TuitionPage() {
                     key={s.id}
                     className="flex items-center gap-2.5 text-sm text-slate-800 border-b border-slate-200/80 pb-2.5"
                   >
-                    <Check className="w-4 h-4 text-[#174A7E] shrink-0" aria-hidden="true" />
+                    <Check className="w-4 h-4 text-[#146B54] shrink-0" aria-hidden="true" />
                     <span>{s.name}</span>
                   </div>
                 ))}
@@ -146,16 +146,16 @@ export function TuitionPage() {
       </section>
 
       {/* Tuition Delivery Modes */}
-      <section className="py-16 bg-[#F4F6F9] border-y border-slate-200">
+      <section className="py-16 bg-[#F4F7F6] border-y border-slate-200">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-bold text-[#102B50] mb-10">
+          <h2 className="font-display text-3xl font-bold text-[#0B3B2E] mb-10">
             Flexible Tuition Delivery Modes
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
             {DELIVERY_MODES.map(({ icon: Icon, label, description }) => (
               <div key={label} className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col">
-                <Icon className="w-5 h-5 text-[#174A7E] mb-3" aria-hidden="true" />
-                <h3 className="font-semibold text-sm text-[#102B50]">{label}</h3>
+                <Icon className="w-5 h-5 text-[#146B54] mb-3" aria-hidden="true" />
+                <h3 className="font-semibold text-sm text-[#0B3B2E]">{label}</h3>
                 <p className="mt-2 text-xs text-slate-600 leading-relaxed flex-1">
                   {description}
                 </p>

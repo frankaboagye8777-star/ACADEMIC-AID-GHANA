@@ -48,11 +48,11 @@ export function HomePage() {
       />
 
       {/* Hero Section */}
-      <section className="relative bg-[#102B50] text-white overflow-hidden">
+      <section className="relative bg-[#0B3B2E] text-white overflow-hidden">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch py-14 sm:py-16 lg:py-20">
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs sm:text-sm font-medium text-[#D4A843] tracking-wide mb-4">
+              <p className="text-xs sm:text-sm font-medium text-[#F59E0B] tracking-wide mb-4">
                 {BUSINESS.tagline} <span aria-hidden="true" className="mx-1.5 text-white/40">·</span> Dunkwa-on-Offin, Ghana
               </p>
               <h1 className="font-display text-[clamp(2.2rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-white">
@@ -65,13 +65,13 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/apply"
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth whitespace-nowrap"
                 >
                   Register Now
                 </Link>
                 <Link
                   to="/tuition-services"
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#174A7E] border border-white/20 rounded-lg hover:bg-[#1F5B99] transition-smooth whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#146B54] border border-white/20 rounded-lg hover:bg-[#1C8368] transition-smooth whitespace-nowrap"
                 >
                   Enrol for Tuition
                 </Link>
@@ -81,7 +81,7 @@ export function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white border border-white/30 rounded-lg hover:bg-white/10 transition-smooth whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#D4A843]" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
                   Chat With Us
                 </a>
               </div>
@@ -115,7 +115,7 @@ export function HomePage() {
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#102B50] leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3B2E] leading-tight">
                 Welcome to Academic Aid Ghana
               </h2>
             </div>
@@ -129,7 +129,7 @@ export function HomePage() {
               <div className="pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#174A7E] hover:text-[#102B50] transition-smooth"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#146B54] hover:text-[#0B3B2E] transition-smooth"
                 >
                   Read more about our organisation
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -141,10 +141,10 @@ export function HomePage() {
       </section>
 
       {/* Featured Services — Asymmetric Grid */}
-      <section className="py-16 lg:py-24 bg-[#F4F6F9]">
+      <section className="py-16 lg:py-24 bg-[#F4F7F6]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#102B50]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3B2E]">
               Our Academic Support Services
             </h2>
             <p className="mt-3 text-slate-600 text-base leading-relaxed">
@@ -158,7 +158,7 @@ export function HomePage() {
               return (
                 <article
                   key={service.id}
-                  className={`${spanClass} bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-[#174A7E]/50 transition-smooth group`}
+                  className={`${spanClass} bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-[#146B54]/50 transition-smooth group`}
                 >
                   <div className={`${index < 2 ? 'aspect-[16/10]' : 'aspect-[4/3]'} overflow-hidden bg-slate-100`}>
                     <MediaImage
@@ -169,8 +169,8 @@ export function HomePage() {
                     />
                   </div>
                   <div className="p-6 flex flex-col flex-1">
-                    <h3 className="font-display text-xl font-bold text-[#102B50]">
-                      <span className="font-mono-tabular text-sm font-medium text-[#BC9130] mr-2">
+                    <h3 className="font-display text-xl font-bold text-[#0B3B2E]">
+                      <span className="font-mono-tabular text-sm font-medium text-[#D97706] mr-2">
                         {service.number}.
                       </span>
                       {service.title}
@@ -181,7 +181,7 @@ export function HomePage() {
                     <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
                       <Link
                         to={service.route}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#102B50] hover:text-[#174A7E] transition-smooth"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B3B2E] hover:text-[#146B54] transition-smooth"
                       >
                         Learn More
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function HomePage() {
                       <span aria-hidden="true" className="text-slate-300">·</span>
                       <Link
                         to={service.enquireRoute}
-                        className="text-sm font-semibold text-[#BC9130] hover:text-[#102B50] transition-smooth"
+                        className="text-sm font-semibold text-[#D97706] hover:text-[#0B3B2E] transition-smooth"
                       >
                         Enquire Now
                       </Link>
@@ -207,7 +207,7 @@ export function HomePage() {
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4 space-y-4">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#102B50]">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3B2E]">
                 Why Choose Academic Aid Ghana?
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -216,7 +216,7 @@ export function HomePage() {
               <div className="pt-2">
                 <Link
                   to="/apply"
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#102B50] rounded-lg hover:bg-[#174A7E] transition-smooth"
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0B3B2E] rounded-lg hover:bg-[#146B54] transition-smooth"
                 >
                   Start an Application
                 </Link>
@@ -227,9 +227,9 @@ export function HomePage() {
               {WHY_CHOOSE_US.map((item) => (
                 <div key={item.title} className="border-t border-slate-200 pt-5">
                   <div className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#D4A843] mt-1 shrink-0" aria-hidden="true" />
+                    <Check className="w-4 h-4 text-[#F59E0B] mt-1 shrink-0" aria-hidden="true" />
                     <div>
-                      <h3 className="text-base font-semibold text-[#102B50]">{item.title}</h3>
+                      <h3 className="text-base font-semibold text-[#0B3B2E]">{item.title}</h3>
                       <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                         {item.description}
                       </p>
@@ -243,7 +243,7 @@ export function HomePage() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 lg:py-20 bg-[#102B50] text-white">
+      <section className="py-16 lg:py-20 bg-[#0B3B2E] text-white">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
@@ -257,7 +257,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {HOW_IT_WORKS.map((item) => (
               <div key={item.step} className="border-t border-white/25 pt-5">
-                <span className="font-mono-tabular text-sm font-medium text-[#D4A843]">
+                <span className="font-mono-tabular text-sm font-medium text-[#F59E0B]">
                   Step {item.step}
                 </span>
                 <h3 className="mt-2 font-display text-xl font-bold text-white">
@@ -273,11 +273,11 @@ export function HomePage() {
       </section>
 
       {/* Editable Testimonials Placeholder Section */}
-      <section className="py-16 lg:py-20 bg-[#F4F6F9]">
+      <section className="py-16 lg:py-20 bg-[#F4F7F6]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-bold text-[#102B50]">
+              <h2 className="font-display text-3xl font-bold text-[#0B3B2E]">
                 Student &amp; Parent Feedback
               </h2>
               <p className="mt-2 text-sm text-slate-600">
@@ -298,7 +298,7 @@ export function HomePage() {
                     {item.quote}
                   </blockquote>
                 </div>
-                <figcaption className="mt-5 pt-4 border-t border-slate-100 text-xs font-medium text-[#102B50]">
+                <figcaption className="mt-5 pt-4 border-t border-slate-100 text-xs font-medium text-[#0B3B2E]">
                   {item.attribution}
                 </figcaption>
               </figure>
@@ -311,7 +311,7 @@ export function HomePage() {
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#102B50]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3B2E]">
               Frequently Asked Questions
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
@@ -323,7 +323,7 @@ export function HomePage() {
       </section>
 
       {/* Final Call to Action */}
-      <section className="bg-[#174A7E] text-white py-16 lg:py-20">
+      <section className="bg-[#146B54] text-white py-16 lg:py-20">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
             Ready to Take the Next Step in Your Studies?
@@ -334,7 +334,7 @@ export function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/apply"
-              className="px-7 py-3 text-sm font-semibold text-[#102B50] bg-[#D4A843] rounded-lg hover:bg-[#BC9130] transition-smooth"
+              className="px-7 py-3 text-sm font-semibold text-[#0B3B2E] bg-[#F59E0B] rounded-lg hover:bg-[#D97706] transition-smooth"
             >
               Register Now
             </Link>
