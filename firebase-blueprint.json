@@ -1,0 +1,400 @@
+{
+  "entities": {
+    "Application": {
+      "title": "Candidate Application",
+      "description": "Private WASSCE, BECE, tuition, or general academic support application submitted by a candidate or parent/guardian.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "pattern": "^AAG-[0-9]{4}-[A-Z0-9]{6}$",
+          "description": "Unique candidate reference code."
+        },
+        "applicationType": {
+          "type": "string",
+          "enum": ["general", "wassce", "bece", "tuition"],
+          "description": "Originating form category."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Candidate full legal or preferred name."
+        },
+        "guardianName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional parent or guardian name for minors."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 24,
+          "pattern": "^\\+?[0-9\\s\\-()]{9,24}$",
+          "description": "Primary telephone number."
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^$|^\\+?[0-9\\s\\-()]{9,24}$",
+          "description": "Optional WhatsApp contact number."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Optional email address."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Optional date of birth (YYYY-MM-DD)."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["", "Male", "Female", "Prefer not to say"],
+          "description": "Optional gender."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Candidate residential town or city."
+        },
+        "examCategory": {
+          "type": "string",
+          "enum": ["WASSCE Private", "BECE Private", "Other"],
+          "description": "Target examination category."
+        },
+        "servicesRequired": {
+          "type": "array",
+          "description": "List of requested services (max 10)."
+        },
+        "subjects": {
+          "type": "array",
+          "description": "List of subjects of interest (max 20)."
+        },
+        "tuitionMode": {
+          "type": "string",
+          "enum": ["Physical", "Online", "Both", "Private One-on-One", "Group Tuition", "Not Applicable"],
+          "description": "Preferred delivery mode."
+        },
+        "preferredSchedule": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional preferred lesson schedule."
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Optional preferred consultation date."
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Additional application message."
+        },
+        "privacyConsent": {
+          "type": "boolean",
+          "description": "Confirmed privacy policy consent."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Pending", "In Progress", "Completed", "Cancelled"],
+          "description": "Admin workflow status."
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Internal administrator follow-up notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "referenceNumber",
+        "applicationType",
+        "fullName",
+        "phone",
+        "location",
+        "examCategory",
+        "servicesRequired",
+        "subjects",
+        "tuitionMode",
+        "privacyConsent",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Service Appointment",
+      "description": "Biometric registration assistance or educational guidance session request. Never stores sensitive biometric templates or ID images.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "pattern": "^AAG-[0-9]{4}-[A-Z0-9]{6}$"
+        },
+        "appointmentType": {
+          "type": "string",
+          "enum": ["Biometric Assistance", "Educational Guidance"]
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 24,
+          "pattern": "^\\+?[0-9\\s\\-()]{9,24}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "preferredTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["In-Person (Dunkwa-on-Offin)", "Phone / WhatsApp", "Online Video"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "privacyConsent": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Pending", "In Progress", "Completed", "Cancelled"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "referenceNumber",
+        "appointmentType",
+        "fullName",
+        "phone",
+        "location",
+        "topic",
+        "preferredDate",
+        "mode",
+        "privacyConsent",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "General enquiry submitted from the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "pattern": "^AAG-[0-9]{4}-[A-Z0-9]{6}$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 24,
+          "pattern": "^\\+?[0-9\\s\\-()]{9,24}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "serviceOfInterest": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Pending", "In Progress", "Completed", "Cancelled"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "referenceNumber",
+        "fullName",
+        "phone",
+        "serviceOfInterest",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TuitionSubject": {
+      "title": "Tuition Subject",
+      "description": "Managed subject offering displayed on the Tuition Services and Application pages.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Core", "Elective & Other"]
+        },
+        "levels": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "category", "levels", "active", "updatedAt"]
+    },
+    "ServiceDescription": {
+      "title": "Service Description",
+      "description": "Editable service card content displayed across the public website.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 360
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "shortDescription", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Authorized administrator record for RBAC checks.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Candidate applications submitted publicly and managed exclusively by admins."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Biometric assistance and educational guidance appointment requests."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "General contact form messages."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/TuitionSubject" },
+      "description": "Publicly readable catalog of tuition subjects managed by admins."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceDescription" },
+      "description": "Publicly readable service card descriptions managed by admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrators list managed by the bootstrapped owner admin."
+    }
+  }
+}

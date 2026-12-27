@@ -1,0 +1,371 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'frankaboagye8777@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidStatus(val) {
+      return val in ['New', 'Contacted', 'Pending', 'In Progress', 'Completed', 'Cancelled'];
+    }
+
+    function isValidPhone(val) {
+      return val is string && val.size() >= 9 && val.size() <= 24 && val.matches('^\\+?[0-9\\s\\-()]{9,24}$');
+    }
+
+    function isValidOptionalPhone(val) {
+      return val is string && val.size() <= 24 && (val == '' || val.matches('^\\+?[0-9\\s\\-()]{9,24}$'));
+    }
+
+    function isValidOptionalEmail(val) {
+      return val is string && val.size() <= 160 && (val == '' || val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'));
+    }
+
+    function isValidRefCode(val) {
+      return val is string && val.size() >= 6 && val.size() <= 40 && val.matches('^AAG-[0-9]{4}-[A-Z0-9]{6}$');
+    }
+
+    function isValidBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'referenceNumber',
+          'applicationType',
+          'fullName',
+          'phone',
+          'location',
+          'examCategory',
+          'servicesRequired',
+          'subjects',
+          'tuitionMode',
+          'privacyConsent',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceNumber',
+          'applicationType',
+          'fullName',
+          'guardianName',
+          'phone',
+          'whatsapp',
+          'email',
+          'dateOfBirth',
+          'gender',
+          'location',
+          'examCategory',
+          'servicesRequired',
+          'subjects',
+          'tuitionMode',
+          'preferredSchedule',
+          'preferredDate',
+          'message',
+          'privacyConsent',
+          'status',
+          'adminNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidRefCode(data.referenceNumber)
+        && data.applicationType in ['general', 'wassce', 'bece', 'tuition']
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && (!('guardianName' in data) || (data.guardianName is string && data.guardianName.size() <= 120))
+        && isValidPhone(data.phone)
+        && (!('whatsapp' in data) || isValidOptionalPhone(data.whatsapp))
+        && (!('email' in data) || isValidOptionalEmail(data.email))
+        && (!('dateOfBirth' in data) || (data.dateOfBirth is string && data.dateOfBirth.size() <= 20))
+        && (!('gender' in data) || data.gender in ['', 'Male', 'Female', 'Prefer not to say'])
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 120
+        && data.examCategory in ['WASSCE Private', 'BECE Private', 'Other']
+        && isValidBoundedStringList(data.servicesRequired, 10)
+        && isValidBoundedStringList(data.subjects, 20)
+        && data.tuitionMode in ['Physical', 'Online', 'Both', 'Private One-on-One', 'Group Tuition', 'Not Applicable']
+        && (!('preferredSchedule' in data) || (data.preferredSchedule is string && data.preferredSchedule.size() <= 120))
+        && (!('preferredDate' in data) || (data.preferredDate is string && data.preferredDate.size() <= 20))
+        && (!('message' in data) || (data.message is string && data.message.size() <= 1500))
+        && data.privacyConsent == true
+        && isValidStatus(data.status)
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll([
+          'referenceNumber',
+          'appointmentType',
+          'fullName',
+          'phone',
+          'location',
+          'topic',
+          'preferredDate',
+          'mode',
+          'privacyConsent',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceNumber',
+          'appointmentType',
+          'fullName',
+          'phone',
+          'email',
+          'location',
+          'topic',
+          'preferredDate',
+          'preferredTime',
+          'mode',
+          'notes',
+          'privacyConsent',
+          'status',
+          'adminNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidRefCode(data.referenceNumber)
+        && data.appointmentType in ['Biometric Assistance', 'Educational Guidance']
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && isValidPhone(data.phone)
+        && (!('email' in data) || isValidOptionalEmail(data.email))
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 120
+        && data.topic is string && data.topic.size() >= 2 && data.topic.size() <= 160
+        && data.preferredDate is string && data.preferredDate.size() >= 4 && data.preferredDate.size() <= 20
+        && (!('preferredTime' in data) || (data.preferredTime is string && data.preferredTime.size() <= 40))
+        && data.mode in ['In-Person (Dunkwa-on-Offin)', 'Phone / WhatsApp', 'Online Video']
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && data.privacyConsent == true
+        && isValidStatus(data.status)
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'referenceNumber',
+          'fullName',
+          'phone',
+          'serviceOfInterest',
+          'message',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceNumber',
+          'fullName',
+          'phone',
+          'email',
+          'serviceOfInterest',
+          'message',
+          'status',
+          'adminNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidRefCode(data.referenceNumber)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && isValidPhone(data.phone)
+        && (!('email' in data) || isValidOptionalEmail(data.email))
+        && data.serviceOfInterest is string && data.serviceOfInterest.size() >= 2 && data.serviceOfInterest.size() <= 120
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 1500
+        && isValidStatus(data.status)
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSubject(data) {
+      return data.keys().hasAll(['name', 'category', 'levels', 'active', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'category', 'levels', 'active', 'updatedAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.category in ['Core', 'Elective & Other']
+        && data.levels is string && data.levels.size() <= 80
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidServiceDescription(data) {
+      return data.keys().hasAll(['title', 'shortDescription', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'shortDescription', 'updatedAt'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.shortDescription is string && data.shortDescription.size() >= 10 && data.shortDescription.size() <= 360
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Candidate Applications (PII: admin-only read/list/update/delete; public validated create)
+    match /applications/{applicationId} {
+      allow create: if isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().status == 'New'
+        && !('adminNotes' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow get: if isValidId(applicationId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow update: if isValidId(applicationId)
+        && isAdmin()
+        && isValidApplication(incoming())
+        && incoming().referenceNumber == existing().referenceNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+
+      allow delete: if isValidId(applicationId) && isAdmin();
+    }
+
+    // Biometric & Educational Guidance Appointments (PII: admin-only read/list/update/delete)
+    match /appointments/{appointmentId} {
+      allow create: if isValidId(appointmentId)
+        && isValidAppointment(incoming())
+        && incoming().status == 'New'
+        && !('adminNotes' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow get: if isValidId(appointmentId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow update: if isValidId(appointmentId)
+        && isAdmin()
+        && isValidAppointment(incoming())
+        && incoming().referenceNumber == existing().referenceNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+
+      allow delete: if isValidId(appointmentId) && isAdmin();
+    }
+
+    // Contact Form Enquiries (PII: admin-only read/list/update/delete)
+    match /messages/{messageId} {
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().status == 'New'
+        && !('adminNotes' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow get: if isValidId(messageId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow update: if isValidId(messageId)
+        && isAdmin()
+        && isValidContactMessage(incoming())
+        && incoming().referenceNumber == existing().referenceNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    // Managed Tuition Subjects Catalog (Public read, Admin write)
+    match /subjects/{subjectId} {
+      allow get: if isValidId(subjectId);
+      allow list: if true;
+
+      allow create: if isValidId(subjectId)
+        && isAdmin()
+        && isValidSubject(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(subjectId)
+        && isAdmin()
+        && isValidSubject(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'levels', 'active', 'updatedAt']);
+
+      allow delete: if isValidId(subjectId) && isAdmin();
+    }
+
+    // Managed Service Card Descriptions (Public read, Admin write)
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+
+      allow create: if isValidId(serviceId)
+        && isAdmin()
+        && isValidServiceDescription(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(serviceId)
+        && isAdmin()
+        && isValidServiceDescription(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'shortDescription', 'updatedAt']);
+
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    // Authorized Admin Users (strictly owner/admin managed)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isBootstrappedAdmin() || (isVerifiedUser() && request.auth.uid == adminUid));
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isValidId(adminUid)
+        && isBootstrappedAdmin()
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if isValidId(adminUid)
+        && isBootstrappedAdmin()
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'role']);
+
+      allow delete: if isValidId(adminUid) && isBootstrappedAdmin();
+    }
+  }
+}
